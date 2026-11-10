@@ -1,0 +1,166 @@
+camera:
+  index: 0
+  width: 640
+  height: 480
+  mirror: true
+  show_window: true
+
+default_mode: mouse      # mouse أو video (حركة الإيد) — 👍 أو حرف m للتبديل
+gestures:
+  enabled: true
+  fist_lock: false      # ✊ قبضة 1.5 ثانية تقفل الإشارات (مقفولة: التفعيل بالكف كفاية)
+  require_arm: true     # الإشارات نايمة لحد ما ترفع كفك ✋ (أو تدوس a)
+  arm_timeout: 10       # بتنام تاني بعد كام ثانية من غير إشارات
+  hold_time: 0.45       # ثواني لازم تثبّت الإشارة (فيه دايرة بتتملي على إيدك)
+  cooldown: 0.9
+  swipe_distance: 0.12  # نسبة من عرض الكاميرا (أقل = سحبة أصغر تكفي)
+  swipe_time: 0.5
+  point_hold: 0.3       # شاور بصباعك يمين/شمال قد إيه قبل ما يقدّم/يرجّع
+  point_repeat: 0.8     # لو فضلت مشاور: يكرر كل كام ثانية
+  seek_seconds: 10
+  volume_step: 5
+  hand_opacity: 0.7     # شفافية رسم الإيد
+  smart_model: true     # موديل AI للإشارات (MediaPipe Gesture Recognizer) — أدق من الحسابات
+  hand_confidence: 0.75 # أعلى = أقل غلط في الخلفية (بس ممكن يتأخر يشوف إيدك)
+  hand_min_frames: 3    # الإيد لازم تبان كام فريم ورا بعض
+  hand_face_ratio: 0.35 # الإيد لازم حجمها قريب من حجم وشك (يرفض حاجات صغيرة ورا)
+
+windows:
+  enabled: true
+  grab_hold: 0.6        # قد إيه تفضل قارص عشان تمسك النافذة
+  grab_step: 0.08       # قد إيه تحرّك عشان تقسم الشاشة / تكبّر
+  app_step: 0.08        # ✌️ كل حركة بالمسافة دي = برنامج واحد في Alt+Tab
+  tab_step: 0.09        # ☝️ كل حركة بالمسافة دي = تاب واحدة
+
+mouse:
+  click_only: true      # الماوس بالإيد = كليك بس بالقرصة 🤏 (حرّك المؤشر بالتاتش باد). false = كل حركات الماوس
+  click_hold: 0.15      # لازم تثبّت القرصة قد إيه قبل الكليك
+  click_cooldown: 0.5   # أقل وقت بين كليكين
+  relative: true        # زي التاتش باد: من غير بوكس، الماوس بيمشي بقد حركة صباعك
+  speed: 1.0            # سرعة الماوس
+  acceleration: 1.8     # الحركة السريعة بتروح أبعد (0 = سرعة ثابتة)
+  deadband: 0.0012      # حركة أصغر من كده بتتجاهل (بيشيل الرعشة)
+  screen: [1920, 1080]
+  area: [0.2, 0.15, 0.8, 0.7]  # بيستخدم بس لو relative: false
+  smoothing: 1.2        # أقل = أنعم وأبطأ، أعلى = أسرع وفيه رعشة
+  responsiveness: 0.02  # أعلى = بيلحق الحركة السريعة أكتر
+  pinch_down: 0.22      # قد إيه تقرّب الصوابع عشان الكليك (أقل = لازم تقرص أكتر)
+  pinch_up: 0.42
+  stable_frames: 5      # الحركة لازم تثبت كام فريم قبل ما تتنفذ (أعلى = أقل غلط وأبطأ شوية)
+  right_hold: 0.35      # الكليك اليمين محتاج تثبّت القرصة بالوسطى كام ثانية
+  scroll_deadzone: 0.04 # ✌️ زي الجويستيك: ارفع/نزّل صباعينك عن مكان البداية وثبّت = سكرول مستمر
+  scroll_speed: 120     # أسرع كل ما تبعد عن مكان البداية
+  scroll_invert: true   # صباعين لفوق = الصفحة تنزل (زي التاتش باد)
+  after_scroll_block: 0.35  # الكليك مقفول كام ثانية بعد السكرول أو القبضة
+
+face:
+  enabled: false          # الوش مقفول — التحكم بالصوت والإيد بس
+  owner_only: false         # يستجيب لوشك انت بس (سجّله بـ ./run.sh --enroll)
+  voice_requires_owner: false # الأوامر الصوتية تتنفذ بس لو انت قدام الكاميرا
+  mesh_opacity: 0.18        # شفافية الشبكة (0 = مخفية، 1 = واضحة)
+  lines_opacity: 0.5        # شفافية حدود الوش والعين والشفايف
+  match_threshold: 0.40     # أعلى = أصعب إنه يقبل حد تاني
+  yaw_threshold: 0.22       # لف الراس يمين/شمال
+  head_repeat: 1.0          # لو فضلت لافف راسك: يكرر كل كام ثانية
+  roll_threshold: 14        # ميّل راسك (درجات) = الصوت
+  nod_threshold: 0.07       # هزة راس لتحت ورجوع
+  hold_time: 0.45
+  mouth_threshold: 0.16     # افتح بقك جامد = ابدأ سماع
+  mouth_hold: 0.8
+  smile_threshold: 0.4      # قد إيه لازم تضحك زيادة عن وشك الطبيعي — الرقم بيبان على الشاشة smile:xx%
+  expressions:              # اقفل أي حركة مش عايزها: false
+    head_right: false   # حركة الراس مقفولة — التحكم بالصوت
+    head_left: false   # حركة الراس مقفولة — التحكم بالصوت
+    nod: false   # حركة الراس مقفولة — التحكم بالصوت
+    tilt_right: false   # حركة الراس مقفولة — التحكم بالصوت
+    tilt_left: false   # حركة الراس مقفولة — التحكم بالصوت
+    mouth_open: true
+    smile: true
+    kiss: true
+    eyes_closed: true
+  smile_hold: 0.7
+  kiss_hold: 0.7
+  eyes_hold: 1.2
+
+voice:
+  enabled: true
+  model: small          # tiny / base / small / medium  (أكبر = أدق وأبطأ)
+  language: auto        # auto = يعرف لوحده انت بتتكلم عربي ولا إنجليزي · ar / en = يثبّت لغة
+  languages: [ar, en]
+  english_margin: 3.0   # الإنجليزي لازم يكون أرجح من العربي بالنسبة دي (لو المصري بيتفهم إنجليزي علّيها)
+  always_listen: true   # يسمع طول الوقت
+  require_wake: false   # false = أي أمر بيتنفذ على طول من غير "جارفيس" (ساكت)، ولو ناديته بيرد ويدردش
+  wake_words: [jarvis, جارفيس, جارفس, جرفيس, كمبيوتر]
+  max_seconds: 8
+  silence_seconds: 0.6
+  device: null
+
+llm:                        # موديل AI محلي على جهازك: بيدردش معاك ويفهم الأوامر اللي القواعد مش فاهماها
+  enabled: true
+  server: llama-server      # من llama.cpp (brew install llama.cpp) أو مسار كامل
+  model: models/llm/qwen2.5-3b-instruct-q4_k_m.gguf   # أي موديل GGUF (install.sh --llm بينزّله)
+  port: 18765
+  threads: 6
+  timeout: 40
+  reply_language: en        # en = الدردشة بالإنجليزي (الموديل الصغير عربيه ضعيف) · auto = نفس لغتك
+
+tts:
+  enabled: true             # يرد عليك بالصوت لما تناديه "جارفيس"
+  language: en              # en = بيرد إنجليزي دايمًا · ar = مصري
+  voice_ar: ar-EG-ShakirNeural   # صوت مصري (أو ar-EG-SalmaNeural بنت)
+  voice_en: en-US-AndrewNeural
+  rate: "+8%"
+
+editor: code              # code / cursor / أي editor ليه أمر في الترمينال
+file_manager: null        # null = الافتراضي (Finder على الماك)
+search_url: "https://www.google.com/search?q="
+
+project_roots:            # الأماكن اللي بيدوّر فيها على مشاريعك
+  - ~/Projects
+  - ~/Documents
+  - ~/Desktop
+  - ~/code
+project_depth: 3
+
+# كلمة بتقولها -> اسم البرنامج/المشروع الحقيقي
+aliases:
+  كروم: chrome
+  جوجل كروم: chrome
+  براوزر: chrome
+  المتصفح: chrome
+  بريف: brave
+  بايثون: python
+  فلاتر: flutter
+  لارافيل: laravel
+  رياكت: react
+  ريأكت: react
+  فايرفوكس: firefox
+  تيليجرام: telegram
+  تليجرام: telegram
+  كيرسر: cursor
+  كرسر: cursor
+  فيجوال: code
+  الترمينال: terminal
+  ترمينال: terminal
+  التيرمنال: terminal
+  الاعدادات: settings
+  الإعدادات: settings
+  الملفات: files
+  الحاسبه: calculator
+  سبوتيفاي: spotify
+  ديسكورد: discord
+  في ال سي: vlc
+
+sites:
+  يوتيوب: https://youtube.com
+  youtube: https://youtube.com
+  جيميل: https://mail.google.com
+  gmail: https://mail.google.com
+  جيت هب: https://github.com
+  github: https://github.com
+  شات جي بي تي: https://chatgpt.com
+  chatgpt: https://chatgpt.com
+  كلود: https://claude.ai
+  claude: https://claude.ai
+  فيسبوك: https://facebook.com
+  واتساب: https://web.whatsapp.com

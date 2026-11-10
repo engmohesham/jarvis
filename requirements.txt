@@ -1,0 +1,10 @@
+mediapipe==0.10.21
+numpy<2
+faster-whisper>=1.1
+pillow>=10
+PyYAML>=6
+RapidFuzz>=3
+edge-tts>=7
+evdev>=1.7; sys_platform == "linux"
+pynput>=1.7; sys_platform == "darwin"
+sounddevice>=0.4; sys_platform == "darwin"

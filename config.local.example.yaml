@@ -1,0 +1,12 @@
+# انسخ الملف ده لـ config.local.yaml (install.sh بيعمل كده) وحط إعداداتك الشخصية.
+# أي حاجة هنا بتتحط فوق config.yaml، ومش بتترفع على GitHub.
+
+# editor: cursor
+# project_roots:
+#   - ~/work
+# llm:
+#   server: /path/to/llama-server
+#   model: /path/to/model.gguf
+# aliases:
+#   كروم: brave
+#   اسم مشروعك بالعربي: project-folder-name
